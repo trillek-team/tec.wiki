@@ -1,0 +1,1 @@
+The entity interface provides a thin wrapper over the ComponentStore. You can access a component via Entity (id)::Get<ComponentType>(). To create a component you call Entity(id)::Add<ComponentType>(args...). To set a components value you call Entity(id)::Set<ComponentType>(args...) or ComponentUpdateSystem<ComponentType>::SubmitUpdate(id, component).
