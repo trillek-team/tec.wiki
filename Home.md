@@ -16,3 +16,18 @@ Welcome to the tec wiki!
 Components can be accessed directly via the central component storage for iteration over all components of a type, or indirectly through the [[Entity Interface]] which is just a thin wrapper over the central component storage with an entity id property.
 
 Component state changes are done via [[ComponentUpdateSystem]] which stores update lists for future frames, and only applies changes to the central component storage during an update cycle.
+
+# Main Loop
+The main loop is the heart of any game or engine. This is where system-level messages and events are checked, graphics are rendered, and physics are simulated. In order to provide a thread friendly order of execution certain events need to happen in a specific order. The following is a pseduo-code that shows how the main loop works in the Trillek Engine:
+
+	while (!Closing) {
+		ComponentUpdateSystemList::UpdateAll(frame_id) // Applies all component state changes up to frame_id
+		NewThread(PhysicsSimulation())
+		NewThread(PlayAudio())
+		NewThread(...) // Each system that is updated every loop is executed on a worker thread.
+
+		RenderGraphics() // Graphics is updated on the main thread because that's where the context is
+		SwapBuffers()
+		DoOSMessageLoop()
+		frame_id++
+	}
