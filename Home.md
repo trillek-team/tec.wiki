@@ -2,10 +2,10 @@ Welcome to the tec wiki!
 
 # Core Principles:
 ## Messaging
-* Commands or actions
+* [[CommandSystem]]
  * Used to modify system states. Can be thought of as **input**.
- * Sent to a specific system and are in the form of a function.
- * Queued for processing when a system enters a write-safe states. 
+ * Sent to a specific system and are in the form of a function object.
+ * Queued for processing when a system enters a write-safe state. 
 * Events
  * Used to notify of input or system event. Can be thought of as **output**.
  * Systems subscribe to various event types. 
