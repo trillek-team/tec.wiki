@@ -6,7 +6,7 @@ Welcome to the tec wiki!
  * Used to modify system states. Can be thought of as **input**.
  * Sent to a specific system and are in the form of a function object.
  * Queued for processing when a system enters a write-safe state. 
-* Events
+* [[Events]]
  * Used to notify of input or system event. Can be thought of as **output**.
  * Systems subscribe to various event types. 
  * All systems that are subscribed to that event type are notified when an event occurs.
