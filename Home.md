@@ -17,7 +17,7 @@ Components can be accessed directly via the central component storage for iterat
 
 Component state changes are done via [[ComponentUpdateSystem]] which stores update lists for future frames, and only applies changes to the central component storage during an update cycle.
 
-The central component storage it's the ReflectionEntityList entity_list that it's a map of entity ID -> entity components. (See [include/reflection.hpp](include/reflection.hpp))
+The central component storage it's the ReflectionEntityList entity_list that it's a map of entity ID -> entity components. (See [include/reflection.hpp](https://github.com/trillek-team/tec/blob/develop/include/reflection.hpp))
 
 # Main Loop
 The main loop is the heart of any game or engine. This is where system-level messages and events are checked, graphics are rendered, and physics are simulated. In order to provide a thread friendly order of execution certain events need to happen in a specific order. The following is a pseduo-code that shows how the main loop works in the Trillek Engine:
