@@ -12,8 +12,7 @@ The logger have many levels (read spdlog wiki). The typical **info**, **warn**in
 # Writing log messages
 Spdlog accepts many ways to format a log message : 
 
-* Stream like : `_log->warn() << "Can't read file!";`
-* cppformat like : `_log->error("Error! File {} is corrupt!", filename);`
+* lib fmt like : `_log->error("Error! File {} is corrupt!", filename);`
 * simple : `_log->info("Rendering system loaded");`
 
 By convention, we try to put the class where a error or warning is generated before the rest of the message, like : "`[Shader] Error loading shader: debug.vert Can't open file.`"
