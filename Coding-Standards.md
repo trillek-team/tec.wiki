@@ -23,8 +23,8 @@ case 'G':
 case 'g':
 {
     // new scope
-}
     break;
+}
 case 'M':
 default:
     break;
