@@ -14,8 +14,8 @@ More configuration can be added as needed, and should be documented here
 
 # OS
 The following functions are used to get information about or interact with the host OS and are namespaced under the OS name.
-* `OS.quit()` or `OS.exit()` - Stops the game
-* `OS.get_window_width() -> int` - Get the width of the game window
-* `OS.get_window_height() -> int` - Get the height of the game window
-* `OS.get_mouse_x() -> double` - Get the X position of the mouse
-* `OS.get_mouse_y() -> double` - Get the Y position of the mouse
+* `OS:quit()` or `OS:exit()` - Stops the game
+* `OS:get_window_width() -> int` - Get the width of the game window
+* `OS:get_window_height() -> int` - Get the height of the game window
+* `OS:get_mouse_x() -> double` - Get the X position of the mouse
+* `OS:get_mouse_y() -> double` - Get the Y position of the mouse
