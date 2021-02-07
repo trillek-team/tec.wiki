@@ -2,7 +2,6 @@
 By default the file `scripts/config.lua` will be loaded and that script file will be available from the game instance. The following configuration is available to be defined in the configuration:
 * `window_width:number` - The initial width of the game window
 * `window_height:number` - The initial height of the game window
-* `aspect_ratio:string` - The aspect ratio of the game window in the format of **"A:B"** e.g. "16:9", "4:3"
 
 More configuration can be added as needed, and should be documented here
 
