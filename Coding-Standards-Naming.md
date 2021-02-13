@@ -4,6 +4,10 @@ Naming is such a subjective topic and there is always cases where breaking the "
 ## Variables
 Give as descriptive a name as possible, within reason. Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader. Do not use abbreviations that are ambiguous or unfamiliar to readers outside your project, and do not abbreviate by deleting letters within a word. To avoid confusion with a function/method or class/struct name the should be snake_case.
 
+Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` or even better `constexpr` for constants as they have both type and scope, making them safer to use.
+
+When you define a pointer or a reference, try to keep the `*` or `&` or `&&` next to the type and not the name.
+
 Variable names should be:
 * All lowercase 
 * snake_case 
