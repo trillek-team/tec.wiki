@@ -49,6 +49,18 @@ public:
 };
 ```
 
+## Functions
+Function naming is similar to methods, except they should also describe what they are working on since they are not tied to a class/struct.
+
+Function names should be
+* UpperCamelCase
+* Verb or action
+
+```
+int ParseString(std::string);
+bool ContainsAdminFlag(Falgs[]);
+```
+
 ## Typedefs and Using
 Typedefs and using are used to rename concepts into something more human readable/understandable such as a long set of templated parameters becoming an easy to read name.
 
