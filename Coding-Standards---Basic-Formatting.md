@@ -78,61 +78,6 @@ private:
 } // End of namespace trillek
 ```
 
-# Naming
-
-Give as descriptive a name as possible, within reason. Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader. Do not use abbreviations that are ambiguous or unfamiliar to readers outside your project, and do not abbreviate by deleting letters within a word.
-```
-int price_count_reader;    // No abbreviation.
-int num_errors;            // "num" is a widespread convention.
-int num_dns_connections;   // Most people know what "DNS" stands for.
-int i,j,k,n,x,y,z;         // Typical loop counter variables. Try to no abuse of it 
-
-int nerr;                  // Ambiguous abbreviation.
-int n_comp_conns;          // Ambiguous abbreviation.
-int wgc_connections;       // Only your group knows what this stands for.
-int pc_reader;             // Lots of things can be abbreviated "pc".
-int cstmr_id;              // Deletes internal letters.
-```
-
-***NOTE***: These points are still in discussion and subject to change
-  * Files: lowercase with underscores (_) or dashes (-)
-  * Classes/Structs/Enums/Typedefs: UpperCamelCase. Example :
-```
-class UrlTableTester { ...
-struct UrlTableProperties { ...
-
-// typedefs
-typedef hash_map<UrlTableProperties *, string> PropertiesMap;
-typedef uint8_t  Byte;
-
-// enums
-enum UrlTableErrors {
-```
-  * Variables: lowercase and _ : 
-```
-string table_name;  // OK - uses underscore.
-string tablename;   // OK - all lowercase.
-```
-  * Functions/Class methods: UpperCamelCase and _ to separate phrases. Example :
-```
-void PurgueCacheLines();
-
-class Foo {
-public:
-    int GetTotalFoos();
-};
-```
-  * Constants and Enum entries: all capitals and _ . Example:
-```
-const float PI = 3.1416....;
-enum class Colors {
-    RED, 
-    BLUE, 
-    GREEN
-};
-constexpr float DESTRUCTION_RATIO = 0.1f;
-```
-
 # Comments
 We are going to use Doxygen, so we follow that style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or a detailed description are recommended, especially when doing something complex.
  * Functions & methods :
