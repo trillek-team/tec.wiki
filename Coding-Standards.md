@@ -1,22 +1,32 @@
-Root namespace: `tec`
+# Basic Formatting
 
-### Indentation
+The root namespace under which all game code is place is `tec`. The following basic formatting rules must be followed and will be ideally enforced via pre-commit checks with a tool such as clang-format.
+
+## Indentation
 
 * Indentation: 4 spaces
-* Avoid exceeding a line length of more than 80 characters.
-* Lines longer than 120 characters are forbidden.
-* Bracket Location:
+* Line length: Ideally 80 or less, but no more than 120
+
+## Bracing
+### Flow control
+The opening brace of a flow control statement such as an `if`, `for`, or `do/while` should be on the same line as the statement. For `else` branches the `else` statement should be left align on a **new** line after the if's closing brace.
 ```
-    if (x < 0) {
-        puts("Negative");
-        negative(x);
-    }
-    else {
-        puts("Non-negative");
-        nonnegative(x);
-    }
+if (x < 0) {
+    puts("Negative");
+    negative(x);
+}
+else {
+    puts("Non-negative");
+    nonnegative(x);
+}
 ```
-* Switch:
+### Switch
+The opening brace should be on the same line as the `switch` statement.
+
+`Case` labels should be left aligned with the switch statement and their contents should be indented.
+
+Local scope within a `case` should have its bracing follow the **local scope** formatting rules where its opening brace is on a new line and its closing brace is also on a new line. 
+
 ```
 switch (suffix) {
 case 'G':
@@ -26,11 +36,26 @@ case 'g':
     break;
 }
 case 'M':
+    [[fallthrough]]; // Must be explicit see https://en.cppreference.com/w/cpp/language/attributes/fallthrough
 default:
     break;
 }
 ```
-* Namespaces :
+### Lambda
+**TBD**
+
+### Local Scope
+When needing to create a local scope place the opening brace on an empty line, indent the block, and then place the closing brace on the following line.
+```
+{
+    // new scope that will be destructed on closing
+}
+```
+
+### Namespace
+Left align all `namespace` and place their opening brace on the same line.
+
+Closing braces should have a trailing comment to indicate which `namespace` they close.
 ```
 namespace trillek {
 namespace galaxy {
@@ -53,7 +78,7 @@ private:
 } // End of namespace trillek
 ```
 
-### Naming
+# Naming
 
 Give as descriptive a name as possible, within reason. Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader. Do not use abbreviations that are ambiguous or unfamiliar to readers outside your project, and do not abbreviate by deleting letters within a word.
 ```
@@ -108,7 +133,7 @@ enum class Colors {
 constexpr float DESTRUCTION_RATIO = 0.1f;
 ```
 
-### Comments
+# Comments
 We are going to use Doxygen, so we follow that style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or a detailed description are recommended, especially when doing something complex.
  * Functions & methods :
 ```
@@ -150,7 +175,7 @@ static bool UberFlag;     /// Uber important flag
                            /// (Optional detailed description) Indicates when we need to change the 
                            /// polarity of the neutron beam in the dilithium chamber.
 ```
-### Pointers
+# Pointers
 Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
 
 When you initialize a class or declare a pointer, set it to `nullptr`. Also, when you free a pointer, first check if it is 1= of `nullptr` and then free it, later set it to `nullptr`. This allow to keep better control of memory managed by new/delete & malloc/free, as we can assume that if the pointer is `nullptr` then was free or never was initialized.
@@ -160,7 +185,7 @@ Avoid the usage of global variables. Also try to avoid the usage of preprocessor
 
 When you define a pointer or a reference, try to keep the * or & or && next to the type and not the name. 
 
-### Header files
+# Header files
 We use the `.hpp` extension and use `#ifndef` guards to protect headers. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
 ```
 /**
@@ -171,13 +196,13 @@ We use the `.hpp` extension and use `#ifndef` guards to protect headers. Also, w
 */
 ```
 
-### Source files
+# Source files
 All source uses the `.cpp` extension.
 
-### Included files
+# Included files
 For included files that contains constants/data tables ([Carmack's trick](http://stackoverflow.com/a/1662202/770931)), we recommend using extension `.inc` and add a comment explaining the contents of the included file.
 
-### Specialized template member functions
+# Specialized template member functions
 
 Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions requires some tricks. Here is an example using a templated function MyClass::MyFunction():
 
