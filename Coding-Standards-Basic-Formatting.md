@@ -78,74 +78,25 @@ private:
 } // End of namespace trillek
 ```
 
-# Comments
-We are going to use Doxygen, so we follow that style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or a detailed description are recommended, especially when doing something complex.
- * Functions & methods :
-```
-/**
- * \brief Returns a resource with the specified name.
- *
- * Bla bla bla bla bla bla bla ... (Optional detailed description)
- * \param[in] const std::vector<Property> &properties The creation properties for the resource.
- * \return bool True if initialization finished with no errors.
- */
-```
-or
-```
-/** \brief Remove and get a reference of an element
- * 
- * Bla bla bla bla bla bla bla ... (Optional detailed description)
- * \param key const K& the key of the element
- * \param element T& a non-const reference that will contain the element
- * \return bool true if removed, false otherwise
- */
-```
-or
-```
-/// \brief Remove and get a reference of an element
-/**
- * Bla bla bla bla bla bla bla ... (Optional detailed description)
- * \param key const K& the key of the element
- * \param element T& a non-const reference that will contain the element
- * \return bool true if removed, false otherwise
- */
-```
-* For class attributes, constants, static vars, and global variables (ouch!) :
-```
-static const double PI = 3.14159265358979324; /// PI constant
+### Class/Struct
+The opening brace should be on the same lines as the class/struct name.
 
-static const double TAU = 2 * PI;  /// 2*PI constant
-
-static bool UberFlag;     /// Uber important flag
-                           /// (Optional detailed description) Indicates when we need to change the 
-                           /// polarity of the neutron beam in the dilithium chamber.
+Access modifiers should be left aligned with the class/struct statement and their contents indented. `public` should generally come first and try to avoid duplication of access modifiers.
 ```
+class Foo {
+public:
+    int x;
+    ...
+private:
+    int i;
+    ...
+};
+```
+
 # Pointers
 Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
 
 When you initialize a class or declare a pointer, set it to `nullptr`. Also, when you free a pointer, first check if it is 1= of `nullptr` and then free it, later set it to `nullptr`. This allow to keep better control of memory managed by new/delete & malloc/free, as we can assume that if the pointer is `nullptr` then was free or never was initialized.
-
-### Variables and Constants
-Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they have both type and scope, making them safer to use.
-
-When you define a pointer or a reference, try to keep the * or & or && next to the type and not the name. 
-
-# Header files
-We use the `.hpp` extension and use `#ifndef` guards to protect headers. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
-```
-/**
-* \brief Module that handles the neutrons in the dilithium chamber
-* \file Neutrons.hpp
-* \copyright License
-*
-*/
-```
-
-# Source files
-All source uses the `.cpp` extension.
-
-# Included files
-For included files that contains constants/data tables ([Carmack's trick](http://stackoverflow.com/a/1662202/770931)), we recommend using extension `.inc` and add a comment explaining the contents of the included file.
 
 # Specialized template member functions
 
