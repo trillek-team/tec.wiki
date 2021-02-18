@@ -4,7 +4,7 @@ The root namespace under which all game code is place is `tec`. The following ba
 
 ## Indentation
 
-* Indentation: 4 spaces
+* Indentation: **tabs**
 * Line length: Ideally 80 or less, but no more than 120
 
 ## Bracing
