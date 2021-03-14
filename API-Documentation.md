@@ -10,6 +10,7 @@ More configuration can be added as needed, and should be documented here
 
 # Callbacks
 * `update(delta:number)` - Called every game loop with the amount of time passed (delta) since the last call
+* `onChatCommand(command:number, args:vector)` - Called to handle ChatCommandEvent
 
 # OS
 The following functions are used to get information about or interact with the host OS and are namespaced under the OS name.
